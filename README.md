@@ -17,3 +17,4 @@ Ou executar diretamente:
 ```bash
 python app.py
 ```
+# flasktest
