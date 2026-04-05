@@ -25,6 +25,11 @@ def get_run_options():
     return {'host': host, 'port': port, 'debug': debug}
 
 
+# Expose a top-level WSGI application for servers like gunicorn to import.
+# This lets us support both the factory pattern and direct imports.
+app = create_app()
+
+
 if __name__ == '__main__':
     opts = get_run_options()
-    create_app().run(**opts)
+    app.run(**opts)
